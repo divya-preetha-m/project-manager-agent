@@ -1,0 +1,8 @@
+# Streamlit Community Cloud installs this file from the repository root.
+# The API/agent dependencies live in backend/requirements.txt and are shared here.
+
+-r backend/requirements.txt
+
+# Streamlit front end (streamlit_app.py)
+streamlit>=1.40,<2.0
+pandas>=2.0,<3.0
