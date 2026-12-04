@@ -120,6 +120,34 @@ It is also the deployment target for Streamlit Community Cloud.
 ./.venv/Scripts/python.exe -m streamlit run streamlit_app.py     # http://127.0.0.1:8501
 ```
 
+### Deploy to Streamlit Cloud
+
+Streamlit Community Cloud installs the root `requirements.txt` (which pulls in
+`backend/requirements.txt`) and runs `streamlit_app.py` as a single process — no separate API host,
+no secrets required.
+
+1. Open <https://share.streamlit.io> and click **Continue to sign-in**, then authorize with GitHub.
+2. **Create app** → **Deploy a public app from GitHub**.
+3. Use these exact values:
+
+| Field | Value |
+|-------|-------|
+| Repository | `divya-preetha-m/project-manager-agent` |
+| Branch | `main` |
+| Main file path | `streamlit_app.py` |
+| Python version (Advanced settings) | `3.13` (`3.12` also works) |
+| Secrets | none — leave empty |
+
+4. Click **Deploy!** and wait for *Installing dependencies* → *Booting app*. Build logs live under
+   **Manage app** if anything fails.
+
+Sign in with the seeded accounts from the table above — `pm@demo.io` / `demo1234` is the project
+manager, the only role that can reach the review queue and approve a draft.
+
+> On Community Cloud the SQLite file is ephemeral: the demo data reseeds on every restart and
+> approvals made in a session are not permanent. Point `DATABASE_URL` at Postgres (the `psycopg`
+> driver is already installed) if you need durable state.
+
 ---
 
 ## 4. Repository layout
